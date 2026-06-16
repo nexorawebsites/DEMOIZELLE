@@ -107,41 +107,35 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .sec-sub{font-size:.9rem;font-weight:300;color:rgba(17,17,17,.4);max-width:480px;line-height:1.7}
 .sec-line{width:40px;height:1px;background:var(--gold);margin:18px auto}
 
-/* PRODUCT GRID */
-.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;margin-top:50px}
-@media(max-width:500px){.prod-grid{grid-template-columns:1fr;gap:20px}}
-
-/* PRODUCT CARD */
-.p-card{border-radius:18px;overflow:hidden;background:var(--white);border:1px solid rgba(212,175,55,.08);transition:all .5s cubic-bezier(.4,0,.2,1);position:relative}
-.p-card::before{content:'';position:absolute;inset:0;border-radius:18px;border:1px solid transparent;background:linear-gradient(135deg,rgba(212,175,55,.25),transparent 50%,rgba(212,175,55,.12)) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s;z-index:2;pointer-events:none}
-.p-card:hover::before{opacity:1}
-.p-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(212,175,55,.08),0 8px 20px rgba(0,0,0,.04)}
-
-/* SLIDER */
-.p-slider{position:relative;aspect-ratio:4/4.2;overflow:hidden;background:var(--cream)}
-.p-slider-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.4,0,.2,1)}
-.p-slider-track img{min-width:100%;height:100%;object-fit:cover;flex-shrink:0}
-.p-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;transition:all .3s;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.p-arrow:hover{background:var(--gold);border-color:var(--gold)}
-.p-arrow:hover svg{stroke:var(--white)}
-.p-arrow svg{width:14px;height:14px;stroke:var(--black);stroke-width:2;fill:none}
-.p-arrow.left{left:10px}
-.p-arrow.right{right:10px}
-.p-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5}
-.p-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);border:1px solid rgba(212,175,55,.2);transition:all .3s;cursor:pointer}
-.p-dots span.active{background:var(--gold);border-color:var(--gold);transform:scale(1.2)}
-
-/* PRODUCT BODY */
-.p-body{padding:22px 24px 24px}
-.p-name{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--black);margin-bottom:4px}
-.p-price{font-size:.95rem;color:var(--gold);font-weight:700;margin-bottom:12px;letter-spacing:.03em}
-.p-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.p-tag{padding:4px 10px;border-radius:100px;font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(212,175,55,.12);color:rgba(17,17,17,.5);background:rgba(212,175,55,.03)}
-.p-info{font-size:.72rem;color:rgba(17,17,17,.35);line-height:1.6;margin-bottom:16px}
-.p-info strong{color:rgba(17,17,17,.55);font-weight:600}
-.p-buy{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px;background:var(--gold);color:var(--white);font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:8px;transition:all .3s;border:1px solid var(--gold)}
+/* PRODUCT SECTION */
+.prod-sec{padding:80px 0;position:relative;overflow:hidden}
+.prod-sec:nth-child(even){background:var(--cream)}
+.prod-sec:nth-child(odd){background:var(--white)}
+@media(max-width:768px){.prod-sec{padding:50px 0}}
+.prod-layout{display:flex;gap:40px;align-items:center}
+.prod-layout.reverse{flex-direction:row-reverse}
+@media(max-width:900px){.prod-layout,.prod-layout.reverse{flex-direction:column;gap:28px}}
+.prod-photos{flex:1.2;display:flex;gap:12px;min-width:0}
+.prod-photos img{flex:1;min-width:0;border-radius:14px;object-fit:cover;aspect-ratio:3/4;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer;border:1px solid rgba(212,175,55,.06)}
+.prod-photos img:hover{transform:scale(1.03);box-shadow:0 16px 40px rgba(0,0,0,.06)}
+@media(max-width:500px){.prod-photos{gap:8px}.prod-photos img{border-radius:10px}}
+.prod-details{flex:1;min-width:0}
+.p-name{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;color:var(--black);margin-bottom:6px;line-height:1.15}
+.p-price{font-size:1.2rem;color:var(--gold);font-weight:700;margin-bottom:16px;letter-spacing:.03em}
+.p-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.p-tag{padding:5px 14px;border-radius:100px;font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(212,175,55,.15);color:rgba(17,17,17,.5);background:rgba(212,175,55,.03)}
+.p-info{font-size:.8rem;color:rgba(17,17,17,.38);line-height:1.7;margin-bottom:20px}
+.p-info strong{color:rgba(17,17,17,.6);font-weight:600}
+.p-divider{width:40px;height:1px;background:var(--gold);margin-bottom:20px;opacity:.3}
+.flavor-label{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(17,17,17,.45);margin-bottom:8px}
+.flavor-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.flavor-btn{padding:8px 18px;border-radius:100px;font-size:.68rem;font-weight:500;letter-spacing:.06em;border:1.5px solid rgba(212,175,55,.18);color:rgba(17,17,17,.55);background:var(--white);cursor:pointer;transition:all .3s;position:relative}
+.flavor-btn:hover{border-color:var(--gold);color:var(--gold)}
+.flavor-btn.active{background:var(--gold);color:var(--white);border-color:var(--gold);font-weight:600}
+.flavor-btn.active::after{content:'✓';margin-left:6px;font-size:.6rem}
+.p-buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;background:var(--gold);color:var(--white);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:8px;transition:all .3s;border:1px solid var(--gold);cursor:pointer}
 .p-buy:hover{background:var(--black);border-color:var(--black)}
-.p-buy svg{width:14px;height:14px;flex-shrink:0}
+.p-buy svg{width:15px;height:15px;flex-shrink:0}
 
 /* WHY US */
 .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:50px}
@@ -208,7 +202,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 </div>
 
 <!-- WA FLOAT -->
-<a href="https://wa.me/96171005742" target="_blank" class="wa-float" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a href="https://wa.me/76615700" target="_blank" class="wa-float" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <!-- NAV -->
 <nav id="nav">
@@ -237,126 +231,168 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <p class="hero-sub">Luxury skincare, body care, and premium beauty essentials designed for elegance.</p>
 <div class="hero-btns">
 <a href="#products" class="btn btn-gold"><span>Shop Collection</span></a>
-<a href="https://wa.me/96171005742" target="_blank" class="btn btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>WhatsApp</span></a>
+<a href="https://wa.me/76615700" target="_blank" class="btn btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>WhatsApp</span></a>
 </div>
 </div>
 <div class="hero-scroll"><div class="ln"></div><span>Scroll</span></div>
 </section>
 
 <!-- SEARCH + PRODUCTS -->
-<section class="section" id="products" style="background:var(--cream);">
+<!-- PRODUCTS HEADER -->
+<section class="section" id="products" style="background:var(--cream);padding-bottom:40px">
 <div class="container">
-<div class="text-center a-up" style="text-align:center;margin-bottom:10px">
+<div style="text-align:center" class="a-up">
 <div class="sec-badge" style="justify-content:center">Our Collection</div>
 <h2 class="sec-title">Premium Products</h2>
 <div class="sec-line"></div>
 </div>
-<div class="search-wrap a-up" style="margin-bottom:40px">
+<div class="search-wrap a-up" style="margin-top:30px">
 <div class="search-box">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
 <input type="text" id="searchInput" placeholder="Search products, flavors, size..." oninput="filterProducts()">
 </div>
 </div>
-<div class="prod-grid" id="prodGrid">
-
-<!-- PRODUCT 1 -->
-<div class="p-card a-up" data-search="body lotion marshmallow oud vanilla 150ml almond coconut shea butter vit e b5 12">
-<div class="p-slider" id="slider-0">
-<div class="p-slider-track"><img src="https://i.imgur.com/9Wxhkfh.jpeg" alt="Body Lotion" loading="lazy"><img src="https://i.imgur.com/fJq39tc.jpeg" alt="Body Lotion" loading="lazy"><img src="https://i.imgur.com/hj748Ng.jpeg" alt="Body Lotion" loading="lazy"></div>
-<div class="p-arrow left" onclick="slideCard('slider-0',-1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
-<div class="p-arrow right" onclick="slideCard('slider-0',1)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div>
-<div class="p-dots"><span class="active" onclick="goSlide('slider-0',0)"></span><span onclick="goSlide('slider-0',1)"></span><span onclick="goSlide('slider-0',2)"></span></div>
-</div>
-<div class="p-body">
-<div class="p-name">Body Lotion</div>
-<div class="p-price">$12</div>
-<div class="p-meta"><span class="p-tag">Marshmallow</span><span class="p-tag">Oud</span><span class="p-tag">Vanilla</span><span class="p-tag">150ML</span></div>
-<p class="p-info"><strong>Ingredients:</strong> Almond Oil, Coconut Oil, Shea Butter, Vit E, B5</p>
-<a href="https://wa.me/96171005742?text=Hello%2C%20I%20want%20to%20order%20BODY%20LOTION%20-%2012%24" target="_blank" class="p-buy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Body Lotion</a>
-</div>
-</div>
-
-<!-- PRODUCT 2 -->
-<div class="p-card a-up" data-search="body butter strawberry ice cream marshmallow 250ml shea butter aloe vera coconut oil cacao hyaluronic acid vit e 15">
-<div class="p-slider" id="slider-1">
-<div class="p-slider-track"><img src="https://i.imgur.com/OxHNYrc.jpeg" alt="Body Butter" loading="lazy"><img src="https://i.imgur.com/2rJxjbk.jpeg" alt="Body Butter" loading="lazy"></div>
-<div class="p-arrow left" onclick="slideCard('slider-1',-1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
-<div class="p-arrow right" onclick="slideCard('slider-1',1)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div>
-<div class="p-dots"><span class="active" onclick="goSlide('slider-1',0)"></span><span onclick="goSlide('slider-1',1)"></span></div>
-</div>
-<div class="p-body">
-<div class="p-name">Body Butter</div>
-<div class="p-price">$15</div>
-<div class="p-meta"><span class="p-tag">Strawberry Ice Cream</span><span class="p-tag">Marshmallow</span><span class="p-tag">250ML</span></div>
-<p class="p-info"><strong>Ingredients:</strong> Shea Butter, Aloe Vera, Coconut Oil, Cacao Butter, Hyaluronic Acid, Vit E</p>
-<a href="https://wa.me/96171005742?text=Hello%2C%20I%20want%20to%20order%20BODY%20BUTTER%20-%2015%24" target="_blank" class="p-buy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Body Butter</a>
-</div>
-</div>
-
-<!-- PRODUCT 3 -->
-<div class="p-card a-up" data-search="sugar scrub marshmallow strawberry ice cream 300ml sucrose shea butter cacao coconut castor oil vit b5 15">
-<div class="p-slider" id="slider-2">
-<div class="p-slider-track"><img src="https://i.imgur.com/LA602lY.jpeg" alt="Sugar Scrub" loading="lazy"><img src="https://i.imgur.com/Vg4qGXs.jpeg" alt="Sugar Scrub" loading="lazy"></div>
-<div class="p-arrow left" onclick="slideCard('slider-2',-1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
-<div class="p-arrow right" onclick="slideCard('slider-2',1)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div>
-<div class="p-dots"><span class="active" onclick="goSlide('slider-2',0)"></span><span onclick="goSlide('slider-2',1)"></span></div>
-</div>
-<div class="p-body">
-<div class="p-name">Sugar Scrub</div>
-<div class="p-price">$15</div>
-<div class="p-meta"><span class="p-tag">Marshmallow</span><span class="p-tag">Strawberry Ice Cream</span><span class="p-tag">300ML</span></div>
-<p class="p-info"><strong>Ingredients:</strong> Sucrose, Shea Butter, Cacao Butter, Coconut Oil, Castor Oil, Vit B5</p>
-<a href="https://wa.me/96171005742?text=Hello%2C%20I%20want%20to%20order%20SUGAR%20SCRUB%20-%2015%24" target="_blank" class="p-buy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Sugar Scrub</a>
-</div>
-</div>
-
-<!-- PRODUCT 4 -->
-<div class="p-card a-up" data-search="hair mist rose musk vanilla butter bloom 100ml 15">
-<div class="p-slider" id="slider-3">
-<div class="p-slider-track"><img src="https://i.imgur.com/xBcHZuw.jpeg" alt="Hair Mist" loading="lazy"><img src="https://i.imgur.com/gO6Sihj.jpeg" alt="Hair Mist" loading="lazy"></div>
-<div class="p-arrow left" onclick="slideCard('slider-3',-1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
-<div class="p-arrow right" onclick="slideCard('slider-3',1)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div>
-<div class="p-dots"><span class="active" onclick="goSlide('slider-3',0)"></span><span onclick="goSlide('slider-3',1)"></span></div>
-</div>
-<div class="p-body">
-<div class="p-name">Hair Mist</div>
-<div class="p-price">$15</div>
-<div class="p-meta"><span class="p-tag">Rose Musk</span><span class="p-tag">Vanilla Butter Bloom</span><span class="p-tag">100ML</span></div>
-<a href="https://wa.me/96171005742?text=Hello%2C%20I%20want%20to%20order%20HAIR%20MIST%20-%2015%24" target="_blank" class="p-buy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Mist</a>
-</div>
-</div>
-
-<!-- PRODUCT 5 -->
-<div class="p-card a-up" data-search="hair serum rose musk 100ml rosemary oil argan oil 12">
-<div class="p-slider" id="slider-4">
-<div class="p-slider-track"><img src="https://i.imgur.com/pysvUro.jpeg" alt="Hair Serum Rose Musk" loading="lazy"></div>
-</div>
-<div class="p-body">
-<div class="p-name">Hair Serum — Rose Musk</div>
-<div class="p-price">$12</div>
-<div class="p-meta"><span class="p-tag">Rose Musk</span><span class="p-tag">100ML</span></div>
-<p class="p-info"><strong>Ingredients:</strong> Rosemary Oil, Argan Oil</p>
-<a href="https://wa.me/96171005742?text=Hello%2C%20I%20want%20to%20order%20HAIR%20SERUM%20ROSE%20MUSK%20-%2012%24" target="_blank" class="p-buy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Serum Rose Musk</a>
-</div>
-</div>
-
-<!-- PRODUCT 6 -->
-<div class="p-card a-up" data-search="hair serum vanilla butter bloom 100ml rosemary oil argan oil 12">
-<div class="p-slider" id="slider-5">
-<div class="p-slider-track"><img src="https://i.imgur.com/WtmwfYs.jpeg" alt="Hair Serum Vanilla" loading="lazy"></div>
-</div>
-<div class="p-body">
-<div class="p-name">Hair Serum — Vanilla Butter Bloom</div>
-<div class="p-price">$12</div>
-<div class="p-meta"><span class="p-tag">Vanilla</span><span class="p-tag">100ML</span></div>
-<p class="p-info"><strong>Ingredients:</strong> Rosemary Oil, Argan Oil</p>
-<a href="https://wa.me/96171005742?text=Hello%2C%20I%20want%20to%20order%20HAIR%20SERUM%20VANILLA%20-%2012%24" target="_blank" class="p-buy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Serum Vanilla</a>
-</div>
-</div>
-
-</div>
 </div>
 </section>
+
+<!-- PRODUCT 1: BODY LOTION -->
+<div class="prod-sec p-item" data-search="body lotion marshmallow oud vanilla 150ml almond coconut shea butter vit e b5 12" style="background:var(--white)">
+<div class="container">
+<div class="prod-layout a-up">
+<div class="prod-photos">
+<img src="https://i.imgur.com/9Wxhkfh.jpeg" alt="Body Lotion" loading="lazy">
+<img src="https://i.imgur.com/fJq39tc.jpeg" alt="Body Lotion" loading="lazy">
+<img src="https://i.imgur.com/hj748Ng.jpeg" alt="Body Lotion" loading="lazy">
+</div>
+<div class="prod-details">
+<div class="p-name">Body Lotion</div>
+<div class="p-price">$12</div>
+<div class="p-divider"></div>
+<div class="p-meta"><span class="p-tag">150ML</span></div>
+<div class="flavor-label">Choose Flavor:</div>
+<div class="flavor-group" data-product="body-lotion">
+<button class="flavor-btn active" onclick="pickFlavor(this,'body-lotion')">Marshmallow</button>
+<button class="flavor-btn" onclick="pickFlavor(this,'body-lotion')">Oud</button>
+<button class="flavor-btn" onclick="pickFlavor(this,'body-lotion')">Vanilla</button>
+</div>
+<p class="p-info"><strong>Ingredients:</strong> Almond Oil, Coconut Oil, Shea Butter, Vit E, B5</p>
+<button class="p-buy" onclick="orderWA('BODY LOTION','12','body-lotion','https://i.imgur.com/9Wxhkfh.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Body Lotion</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PRODUCT 2: BODY BUTTER -->
+<div class="prod-sec p-item" data-search="body butter strawberry ice cream marshmallow 250ml shea butter aloe vera coconut oil cacao hyaluronic acid vit e 15" style="background:var(--cream)">
+<div class="container">
+<div class="prod-layout reverse a-up">
+<div class="prod-photos">
+<img src="https://i.imgur.com/OxHNYrc.jpeg" alt="Body Butter" loading="lazy">
+<img src="https://i.imgur.com/2rJxjbk.jpeg" alt="Body Butter" loading="lazy">
+</div>
+<div class="prod-details">
+<div class="p-name">Body Butter</div>
+<div class="p-price">$15</div>
+<div class="p-divider"></div>
+<div class="p-meta"><span class="p-tag">250ML</span></div>
+<div class="flavor-label">Choose Flavor:</div>
+<div class="flavor-group" data-product="body-butter">
+<button class="flavor-btn active" onclick="pickFlavor(this,'body-butter')">Strawberry Ice Cream</button>
+<button class="flavor-btn" onclick="pickFlavor(this,'body-butter')">Marshmallow</button>
+</div>
+<p class="p-info"><strong>Ingredients:</strong> Shea Butter, Aloe Vera, Coconut Oil, Cacao Butter, Hyaluronic Acid, Vit E</p>
+<button class="p-buy" onclick="orderWA('BODY BUTTER','15','body-butter','https://i.imgur.com/OxHNYrc.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Body Butter</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PRODUCT 3: SUGAR SCRUB -->
+<div class="prod-sec p-item" data-search="sugar scrub marshmallow strawberry ice cream 300ml sucrose shea butter cacao coconut castor oil vit b5 15" style="background:var(--white)">
+<div class="container">
+<div class="prod-layout a-up">
+<div class="prod-photos">
+<img src="https://i.imgur.com/LA602lY.jpeg" alt="Sugar Scrub" loading="lazy">
+<img src="https://i.imgur.com/Vg4qGXs.jpeg" alt="Sugar Scrub" loading="lazy">
+</div>
+<div class="prod-details">
+<div class="p-name">Sugar Scrub</div>
+<div class="p-price">$15</div>
+<div class="p-divider"></div>
+<div class="p-meta"><span class="p-tag">300ML</span></div>
+<div class="flavor-label">Choose Flavor:</div>
+<div class="flavor-group" data-product="sugar-scrub">
+<button class="flavor-btn active" onclick="pickFlavor(this,'sugar-scrub')">Marshmallow</button>
+<button class="flavor-btn" onclick="pickFlavor(this,'sugar-scrub')">Strawberry Ice Cream</button>
+</div>
+<p class="p-info"><strong>Ingredients:</strong> Sucrose, Shea Butter, Cacao Butter, Coconut Oil, Castor Oil, Vit B5</p>
+<button class="p-buy" onclick="orderWA('SUGAR SCRUB','15','sugar-scrub','https://i.imgur.com/LA602lY.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Sugar Scrub</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PRODUCT 4: HAIR MIST -->
+<div class="prod-sec p-item" data-search="hair mist rose musk vanilla butter bloom 100ml 15" style="background:var(--cream)">
+<div class="container">
+<div class="prod-layout reverse a-up">
+<div class="prod-photos">
+<img src="https://i.imgur.com/xBcHZuw.jpeg" alt="Hair Mist" loading="lazy">
+<img src="https://i.imgur.com/gO6Sihj.jpeg" alt="Hair Mist" loading="lazy">
+</div>
+<div class="prod-details">
+<div class="p-name">Hair Mist</div>
+<div class="p-price">$15</div>
+<div class="p-divider"></div>
+<div class="p-meta"><span class="p-tag">100ML</span></div>
+<div class="flavor-label">Choose Scent:</div>
+<div class="flavor-group" data-product="hair-mist">
+<button class="flavor-btn active" onclick="pickFlavor(this,'hair-mist')">Rose Musk</button>
+<button class="flavor-btn" onclick="pickFlavor(this,'hair-mist')">Vanilla Butter Bloom</button>
+</div>
+<button class="p-buy" onclick="orderWA('HAIR MIST','15','hair-mist','https://i.imgur.com/xBcHZuw.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Mist</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PRODUCT 5: HAIR SERUM ROSE MUSK -->
+<div class="prod-sec p-item" data-search="hair serum rose musk 100ml rosemary oil argan oil 12" style="background:var(--white)">
+<div class="container">
+<div class="prod-layout a-up">
+<div class="prod-photos">
+<img src="https://i.imgur.com/pysvUro.jpeg" alt="Hair Serum Rose Musk" loading="lazy">
+</div>
+<div class="prod-details">
+<div class="p-name">Hair Serum — Rose Musk</div>
+<div class="p-price">$12</div>
+<div class="p-divider"></div>
+<div class="p-meta"><span class="p-tag">Rose Musk</span><span class="p-tag">100ML</span></div>
+<p class="p-info"><strong>Ingredients:</strong> Rosemary Oil, Argan Oil</p>
+<button class="p-buy" onclick="orderWA('HAIR SERUM ROSE MUSK','12',null,'https://i.imgur.com/pysvUro.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Serum Rose Musk</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PRODUCT 6: HAIR SERUM VANILLA -->
+<div class="prod-sec p-item" data-search="hair serum vanilla butter bloom 100ml rosemary oil argan oil 12" style="background:var(--cream)">
+<div class="container">
+<div class="prod-layout reverse a-up">
+<div class="prod-photos">
+<img src="https://i.imgur.com/WtmwfYs.jpeg" alt="Hair Serum Vanilla" loading="lazy">
+</div>
+<div class="prod-details">
+<div class="p-name">Hair Serum — Vanilla Butter Bloom</div>
+<div class="p-price">$12</div>
+<div class="p-divider"></div>
+<div class="p-meta"><span class="p-tag">Vanilla</span><span class="p-tag">100ML</span></div>
+<p class="p-info"><strong>Ingredients:</strong> Rosemary Oil, Argan Oil</p>
+<button class="p-buy" onclick="orderWA('HAIR SERUM VANILLA','12',null,'https://i.imgur.com/WtmwfYs.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Serum Vanilla</button>
+</div>
+</div>
+</div>
+</div>
 
 <!-- WHY US -->
 <section class="section" id="about" style="background:var(--white);">
@@ -403,7 +439,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <h2 class="sec-title">Order on WhatsApp</h2>
 <div class="sec-line"></div>
 <p class="sec-sub" style="margin:0 auto 30px">Tap below to browse our full collection and place your order directly via WhatsApp. Fast, easy, and personal.</p>
-<a href="https://wa.me/96171005742" target="_blank" class="btn btn-gold" style="margin:0 auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>Chat on WhatsApp</span></a>
+<a href="https://wa.me/76615700" target="_blank" class="btn btn-gold" style="margin:0 auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg><span>Chat on WhatsApp</span></a>
 </div>
 </div>
 </section>
@@ -417,7 +453,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <p class="foot-desc">Luxury skincare, body care, and premium beauty essentials designed for elegance. Beauty Redefined.</p>
 <div class="foot-socials">
 <a href="https://instagram.com" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-<a href="https://wa.me/96171005742" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="rgba(17,17,17,.4)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg></a>
+<a href="https://wa.me/76615700" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="rgba(17,17,17,.4)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg></a>
 </div>
 </div>
 <div>
@@ -426,7 +462,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 </div>
 <div>
 <div class="foot-h">Company</div>
-<ul class="foot-links"><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="https://wa.me/96171005742" target="_blank">Support</a></li></ul>
+<ul class="foot-links"><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="https://wa.me/76615700" target="_blank">Support</a></li></ul>
 </div>
 </div>
 <div class="foot-bot"><p>© 2025 DEMOIZELLE. All rights reserved. Beauty Redefined.</p></div>
@@ -448,53 +484,34 @@ window.closeN=function(){document.getElementById('navLinks').classList.remove('o
 /* SMOOTH */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)window.scrollTo({top:t.offsetTop-60,behavior:'smooth'})})});
 
-/* SLIDER */
-const sliderState={};
-window.slideCard=function(id,dir){
-const el=document.getElementById(id);if(!el)return;
-const track=el.querySelector('.p-slider-track');
-const imgs=track.querySelectorAll('img');
-const total=imgs.length;if(total<2)return;
-if(!sliderState[id])sliderState[id]=0;
-sliderState[id]+=dir;
-if(sliderState[id]<0)sliderState[id]=total-1;
-if(sliderState[id]>=total)sliderState[id]=0;
-track.style.transform='translateX(-'+(sliderState[id]*100)+'%)';
-updateDots(id);
+/* FLAVOR PICKER */
+window.pickFlavor=function(btn,productId){
+const group=btn.closest('.flavor-group');
+group.querySelectorAll('.flavor-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
 };
-window.goSlide=function(id,idx){
-const el=document.getElementById(id);if(!el)return;
-const track=el.querySelector('.p-slider-track');
-sliderState[id]=idx;
-track.style.transform='translateX(-'+(idx*100)+'%)';
-updateDots(id);
-};
-function updateDots(id){
-const el=document.getElementById(id);if(!el)return;
-const dots=el.querySelectorAll('.p-dots span');
-const cur=sliderState[id]||0;
-dots.forEach((d,i)=>{d.classList.toggle('active',i===cur)});
-}
 
-/* TOUCH SWIPE */
-document.querySelectorAll('.p-slider').forEach(slider=>{
-let sx=0,dx=0;
-slider.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-slider.addEventListener('touchmove',e=>{dx=e.touches[0].clientX},{passive:true});
-slider.addEventListener('touchend',()=>{
-const diff=sx-dx;
-if(Math.abs(diff)>40){
-slideCard(slider.id,diff>0?1:-1);
+/* WHATSAPP ORDER — sends product + flavor + photo */
+window.orderWA=function(product,price,flavorGroup,imgUrl){
+let flavor='';
+if(flavorGroup){
+const active=document.querySelector('.flavor-group[data-product="'+flavorGroup+'"] .flavor-btn.active');
+if(active) flavor=active.textContent.replace('✓','').trim();
 }
-});
-});
+let msg='Hello! I want to order:\n\n';
+msg+='🛍 *'+product+'*\n';
+if(flavor) msg+='🎨 Flavor: *'+flavor+'*\n';
+msg+='💰 Price: $'+price+'\n';
+msg+='\n📸 Product photo: '+imgUrl;
+window.open('https://wa.me/76615700?text='+encodeURIComponent(msg),'_blank');
+};
 
 /* SEARCH */
 window.filterProducts=function(){
 const q=document.getElementById('searchInput').value.toLowerCase().trim();
-document.querySelectorAll('.p-card').forEach(card=>{
-const data=card.getAttribute('data-search')||'';
-card.style.display=(!q||data.toLowerCase().includes(q))?'':'none';
+document.querySelectorAll('.p-item').forEach(item=>{
+const data=item.getAttribute('data-search')||'';
+item.style.display=(!q||data.toLowerCase().includes(q))?'':'none';
 });
 };
 
@@ -517,7 +534,7 @@ gsap.to('.hero-glow',{y:-60,scrollTrigger:{trigger:'#hero',start:'top top',end:'
 document.querySelectorAll('.h-part').forEach(p=>{gsap.to(p,{y:-50-Math.random()*60,x:(Math.random()-.5)*30,opacity:.1+Math.random()*.2,duration:3+Math.random()*4,repeat:-1,yoyo:true,ease:'sine.inOut',delay:Math.random()*3})});
 
 ['.a-up','.a-left','.a-scale'].forEach(cls=>{gsap.utils.toArray(cls).forEach((el,i)=>{const p={opacity:1,duration:.8,ease:'power3.out'};if(cls==='.a-up')p.y=0;if(cls==='.a-left')p.x=0;if(cls==='.a-scale'){p.scale=1;p.duration=.65}gsap.to(el,{...p,scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none none'},delay:i%4*.06})})});
-ScrollTrigger.batch('.p-card',{onEnter:b=>{gsap.to(b,{opacity:1,y:0,stagger:.08,duration:.7,ease:'power3.out',overwrite:true})},start:'top 94%'});
+ScrollTrigger.batch('.prod-layout',{onEnter:b=>{gsap.to(b,{opacity:1,y:0,stagger:.1,duration:.8,ease:'power3.out',overwrite:true})},start:'top 92%'});
 ScrollTrigger.batch('.why-card',{onEnter:b=>{gsap.to(b,{opacity:1,y:0,stagger:.06,duration:.6,ease:'power3.out',overwrite:true})},start:'top 92%'});
 ScrollTrigger.batch('.rev-card',{onEnter:b=>{gsap.to(b,{opacity:1,y:0,stagger:.08,duration:.65,ease:'power3.out',overwrite:true})},start:'top 92%'});
 }
