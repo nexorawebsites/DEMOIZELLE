@@ -22,7 +22,6 @@ img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
 button{border:none;background:none;cursor:pointer;font-family:inherit}
 
-/* BRAND HELPER */
 .brand-sub{font-size:.55rem;font-weight:400;letter-spacing:.12em;color:var(--gold);font-style:italic;margin-left:4px;vertical-align:middle}
 
 /* NAV */
@@ -126,9 +125,13 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .flavor-btn:hover{border-color:var(--gold);color:var(--gold)}
 .flavor-btn.active{background:var(--gold);color:var(--white);border-color:var(--gold);font-weight:600}
 .flavor-btn.active::after{content:'✓';margin-left:6px;font-size:.6rem}
+
+/* ADD TO CART BUTTON */
 .p-buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;background:var(--gold);color:var(--white);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:8px;transition:all .3s;border:1px solid var(--gold);cursor:pointer}
 .p-buy:hover{background:var(--black);border-color:var(--black)}
 .p-buy svg{width:15px;height:15px;flex-shrink:0}
+.p-buy.added{background:#2ecc71;border-color:#2ecc71;pointer-events:none}
+.p-buy.added:hover{background:#2ecc71}
 
 /* WHY US */
 .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:50px}
@@ -179,6 +182,78 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 26px rgba(37,211,102,.45)}
 @keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.3)}50%{box-shadow:0 4px 20px rgba(37,211,102,.45),0 0 0 10px rgba(37,211,102,.06)}}
 
+/* CART FLOAT BUTTON */
+.cart-float{position:fixed;bottom:24px;left:24px;z-index:9990;width:54px;height:54px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(212,175,55,.35);transition:all .35s;cursor:pointer;border:none}
+.cart-float:hover{transform:scale(1.1);box-shadow:0 6px 26px rgba(212,175,55,.5)}
+.cart-float svg{width:22px;height:22px;fill:var(--white)}
+.cart-badge{position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--black);color:var(--white);font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);transition:all .3s}
+.cart-badge.empty{transform:scale(0)}
+.cart-badge.has-items{transform:scale(1);animation:cartPop .4s cubic-bezier(.4,0,.2,1)}
+@keyframes cartPop{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* CART OVERLAY */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);z-index:10000;opacity:0;visibility:hidden;transition:all .35s}
+.cart-overlay.open{opacity:1;visibility:visible}
+
+/* CART DRAWER */
+.cart-drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:var(--white);z-index:10001;transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.08)}
+.cart-drawer.open{right:0}
+.cart-header{padding:24px 24px 18px;border-bottom:1px solid rgba(212,175,55,.08);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cart-header-left{display:flex;align-items:center;gap:10px}
+.cart-header-left svg{width:20px;height:20px;fill:var(--gold)}
+.cart-header h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;letter-spacing:.08em;color:var(--black)}
+.cart-count-label{font-size:.65rem;color:rgba(17,17,17,.35);font-weight:400;margin-left:6px}
+.cart-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(17,17,17,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;background:transparent}
+.cart-close:hover{background:rgba(212,175,55,.06);border-color:var(--gold)}
+.cart-close svg{width:16px;height:16px;stroke:var(--black);stroke-width:2;fill:none}
+
+/* CART BODY */
+.cart-body{flex:1;overflow-y:auto;padding:16px 24px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.cart-body::-webkit-scrollbar{width:4px}
+.cart-body::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+.cart-empty{text-align:center;padding:60px 20px}
+.cart-empty svg{width:60px;height:60px;fill:none;stroke:rgba(212,175,55,.2);stroke-width:1;margin-bottom:16px}
+.cart-empty p{font-size:.85rem;color:rgba(17,17,17,.3);font-weight:300;margin-bottom:6px}
+.cart-empty span{font-size:.7rem;color:rgba(17,17,17,.2)}
+
+/* CART ITEM */
+.cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(212,175,55,.06);align-items:flex-start;animation:cartItemIn .3s ease-out}
+@keyframes cartItemIn{0%{opacity:0;transform:translateX(20px)}100%{opacity:1;transform:translateX(0)}}
+.cart-item-img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:var(--cream);border:1px solid rgba(212,175,55,.06);padding:4px;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-family:var(--font-display);font-size:.82rem;font-weight:600;color:var(--black);margin-bottom:3px;line-height:1.2}
+.cart-item-flavor{font-size:.65rem;color:rgba(17,17,17,.35);margin-bottom:6px}
+.cart-item-price{font-size:.78rem;color:var(--gold);font-weight:700}
+.cart-item-actions{display:flex;align-items:center;gap:0;flex-shrink:0}
+.cart-qty-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(212,175,55,.15);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;color:var(--gold);cursor:pointer;transition:all .2s;background:var(--white)}
+.cart-qty-btn:hover{background:var(--gold);color:var(--white);border-color:var(--gold)}
+.cart-qty{width:32px;text-align:center;font-size:.82rem;font-weight:700;color:var(--black)}
+.cart-item-remove{width:28px;height:28px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;background:rgba(220,53,69,.06);margin-left:8px}
+.cart-item-remove:hover{background:rgba(220,53,69,.15)}
+.cart-item-remove svg{width:12px;height:12px;stroke:#dc3545;stroke-width:2;fill:none}
+
+/* CART FOOTER */
+.cart-footer{padding:18px 24px 24px;border-top:1px solid rgba(212,175,55,.1);flex-shrink:0;background:var(--cream)}
+.cart-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cart-summary-label{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(17,17,17,.4)}
+.cart-summary-value{font-size:.78rem;font-weight:600;color:rgba(17,17,17,.5)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;margin-bottom:14px;border-top:1px solid rgba(212,175,55,.1)}
+.cart-total-label{font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--black)}
+.cart-total-value{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--gold)}
+.cart-wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 24px;background:#25D366;color:var(--white);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border-radius:10px;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(37,211,102,.2)}
+.cart-wa-btn:hover{background:#1da851;box-shadow:0 6px 24px rgba(37,211,102,.3);transform:translateY(-1px)}
+.cart-wa-btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;transform:none}
+.cart-wa-btn svg{width:18px;height:18px;fill:var(--white);flex-shrink:0}
+.cart-clear{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;margin-top:8px;background:transparent;color:rgba(17,17,17,.3);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(17,17,17,.06);border-radius:8px;cursor:pointer;transition:all .3s}
+.cart-clear:hover{border-color:rgba(220,53,69,.2);color:#dc3545}
+
+/* TOAST */
+.toast{position:fixed;top:80px;right:24px;z-index:10002;padding:14px 24px;background:var(--white);border:1px solid rgba(212,175,55,.15);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px;transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1);font-size:.78rem;font-weight:500;color:var(--black)}
+.toast.show{transform:translateX(0)}
+.toast svg{width:18px;height:18px;flex-shrink:0}
+.toast-success svg{fill:#2ecc71}
+.toast-remove svg{fill:#dc3545}
+
 /* ANIM */
 .a-up{opacity:0;transform:translateY(30px)}
 .a-left{opacity:0;transform:translateX(-30px)}
@@ -187,10 +262,60 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 </head>
 <body>
 
-
+<!-- TOAST NOTIFICATION -->
+<div class="toast toast-success" id="toast">
+<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+<span id="toastMsg">Added to cart!</span>
+</div>
 
 <!-- WA FLOAT -->
 <a href="https://wa.me/96170976438" target="_blank" class="wa-float" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<!-- CART FLOAT BUTTON -->
+<button class="cart-float" id="cartFloat" onclick="toggleCart()">
+<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+<div class="cart-badge empty" id="cartBadge">0</div>
+</button>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+<div class="cart-header">
+<div class="cart-header-left">
+<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+<h3>Your Cart <span class="cart-count-label" id="cartCountLabel">(0 items)</span></h3>
+</div>
+<button class="cart-close" onclick="toggleCart()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</div>
+<div class="cart-body" id="cartBody">
+<div class="cart-empty" id="cartEmpty">
+<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+<p>Your cart is empty</p>
+<span>Browse our collection and add items</span>
+</div>
+<div id="cartItems"></div>
+</div>
+<div class="cart-footer" id="cartFooter" style="display:none">
+<div class="cart-summary">
+<span class="cart-summary-label">Items</span>
+<span class="cart-summary-value" id="cartItemCount">0</span>
+</div>
+<div class="cart-total-row">
+<span class="cart-total-label">Total</span>
+<span class="cart-total-value" id="cartTotal">$0</span>
+</div>
+<button class="cart-wa-btn" id="cartWaBtn" onclick="sendCartWA()">
+<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+Send Order via WhatsApp
+</button>
+<button class="cart-clear" onclick="clearCart()">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+Clear Cart
+</button>
+</div>
+</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -225,7 +350,6 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <div class="hero-scroll"><div class="ln"></div><span>Scroll</span></div>
 </section>
 
-<!-- SEARCH + PRODUCTS -->
 <!-- PRODUCTS HEADER -->
 <section class="section" id="products" style="background:var(--cream);padding-bottom:40px">
 <div class="container">
@@ -264,13 +388,16 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <button class="flavor-btn" onclick="pickFlavor(this,'body-lotion')">Vanilla</button>
 </div>
 <p class="p-info"><strong>Ingredients:</strong> Almond Oil, Coconut Oil, Shea Butter, Vit E, B5</p>
-<button class="p-buy" onclick="orderWA('BODY LOTION','12','body-lotion','https://i.imgur.com/9Wxhkfh.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Body Lotion</button>
+<button class="p-buy" onclick="addToCart('Body Lotion','12','body-lotion','https://i.imgur.com/9Wxhkfh.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
 </div>
 
-<!-- PRODUCT 2: BODY BUTTER (UPDATED PHOTOS + FLAVOR-SPECIFIC IMAGES) -->
+<!-- PRODUCT 2: BODY BUTTER -->
 <div class="prod-sec p-item" data-search="body butter strawberry ice cream marshmallow 250ml shea butter aloe vera coconut oil cacao hyaluronic acid vit e 15" style="background:var(--cream)">
 <div class="container">
 <div class="prod-layout reverse a-up">
@@ -289,7 +416,10 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <button class="flavor-btn" onclick="pickFlavor(this,'body-butter')" data-img="https://i.imgur.com/Vx6lZLx.jpeg">Marshmallow</button>
 </div>
 <p class="p-info"><strong>Ingredients:</strong> Shea Butter, Aloe Vera, Coconut Oil, Cacao Butter, Hyaluronic Acid, Vit E</p>
-<button class="p-buy" onclick="orderWA('BODY BUTTER','15','body-butter','https://i.imgur.com/22RhkEK.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Body Butter</button>
+<button class="p-buy" onclick="addToCart('Body Butter','15','body-butter','https://i.imgur.com/22RhkEK.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
@@ -314,7 +444,10 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <button class="flavor-btn" onclick="pickFlavor(this,'sugar-scrub')">Strawberry Ice Cream</button>
 </div>
 <p class="p-info"><strong>Ingredients:</strong> Sucrose, Shea Butter, Cacao Butter, Coconut Oil, Castor Oil, Vit B5</p>
-<button class="p-buy" onclick="orderWA('SUGAR SCRUB','15','sugar-scrub','https://i.imgur.com/LA602lY.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Sugar Scrub</button>
+<button class="p-buy" onclick="addToCart('Sugar Scrub','15','sugar-scrub','https://i.imgur.com/LA602lY.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
@@ -338,13 +471,16 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <button class="flavor-btn active" onclick="pickFlavor(this,'hair-mist')">Rose Musk</button>
 <button class="flavor-btn" onclick="pickFlavor(this,'hair-mist')">Vanilla Butter Bloom</button>
 </div>
-<button class="p-buy" onclick="orderWA('HAIR MIST','15','hair-mist','https://i.imgur.com/xBcHZuw.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Mist</button>
+<button class="p-buy" onclick="addToCart('Hair Mist','15','hair-mist','https://i.imgur.com/xBcHZuw.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
 </div>
 
-<!-- PRODUCT 5: HAIR SERUM (UPDATED — added Musk Al Tahara + 3rd photo) -->
+<!-- PRODUCT 5: HAIR SERUM -->
 <div class="prod-sec p-item" data-search="hair serum rose musk vanilla butter bloom musk al tahara 100ml rosemary oil argan oil 12" style="background:var(--white)">
 <div class="container">
 <div class="prod-layout a-up">
@@ -365,13 +501,16 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <button class="flavor-btn" onclick="pickFlavor(this,'hair-serum')">Musk Al Tahara</button>
 </div>
 <p class="p-info"><strong>Ingredients:</strong> Rosemary Oil, Argan Oil</p>
-<button class="p-buy" onclick="orderWA('HAIR SERUM','12','hair-serum','https://i.imgur.com/pysvUro.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair Serum</button>
+<button class="p-buy" onclick="addToCart('Hair Serum','12','hair-serum','https://i.imgur.com/pysvUro.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
 </div>
 
-<!-- PRODUCT 6: SUN KISSED TANNING OIL (NEW) -->
+<!-- PRODUCT 6: SUN KISSED TANNING OIL -->
 <div class="prod-sec p-item" data-search="sun kissed tanning oil 150ml spf6 hyaluronic acid vit e vit f light weight non greasy no stickeness 10" style="background:var(--cream)">
 <div class="container">
 <div class="prod-layout reverse a-up">
@@ -388,13 +527,16 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <span class="p-tag">SPF 6</span>
 </div>
 <p class="p-info"><strong>Rich in:</strong> Hyaluronic Acid, Vit E, Vit F<br><strong>Features:</strong> Light Weight, Non Greasy, No Stickiness</p>
-<button class="p-buy" onclick="orderWA('SUN KISSED TANNING OIL','10','','https://i.imgur.com/kW0wRCd.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Tanning Oil</button>
+<button class="p-buy" onclick="addToCart('Sun Kissed Tanning Oil','10','','https://i.imgur.com/kW0wRCd.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
 </div>
 
-<!-- PRODUCT 7: HAIR AND BODY MIST (NEW) -->
+<!-- PRODUCT 7: HAIR AND BODY MIST -->
 <div class="prod-sec p-item" data-search="hair and body mist 100ml rose musk musk al tahara vanilla butter bloom long lasting fragrance all hair types 15" style="background:var(--white)">
 <div class="container">
 <div class="prod-layout a-up">
@@ -415,7 +557,10 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 <button class="flavor-btn" onclick="pickFlavor(this,'hair-body-mist')">Musk Al Tahara</button>
 <button class="flavor-btn" onclick="pickFlavor(this,'hair-body-mist')">Vanilla Butter Bloom</button>
 </div>
-<button class="p-buy" onclick="orderWA('HAIR & BODY MIST','15','hair-body-mist','https://i.imgur.com/mZeEM40.jpeg')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Order Hair & Body Mist</button>
+<button class="p-buy" onclick="addToCart('Hair & Body Mist','15','hair-body-mist','https://i.imgur.com/mZeEM40.jpeg',this)">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+Add to Cart
+</button>
 </div>
 </div>
 </div>
@@ -498,6 +643,9 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 
 <script>
 (function(){
+/* CART DATA */
+let cart=[];
+
 /* INIT */
 window.addEventListener('load',()=>setTimeout(runGSAP,100));
 setTimeout(runGSAP,800);
@@ -518,18 +666,153 @@ group.querySelectorAll('.flavor-btn').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 };
 
-/* WHATSAPP ORDER — sends product + flavor + photo */
-window.orderWA=function(product,price,flavorGroup,imgUrl){
+/* TOAST */
+let toastTimer;
+function showToast(msg,type){
+const t=document.getElementById('toast');
+const m=document.getElementById('toastMsg');
+m.textContent=msg;
+t.className='toast '+(type==='remove'?'toast-remove':'toast-success')+' show';
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{t.classList.remove('show')},2500);
+}
+
+/* ADD TO CART */
+window.addToCart=function(name,price,flavorGroup,imgUrl,btnEl){
 let flavor='';
 if(flavorGroup){
 const active=document.querySelector('.flavor-group[data-product="'+flavorGroup+'"] .flavor-btn.active');
 if(active) flavor=active.textContent.replace('✓','').trim();
 }
-let msg='Hello! I want to order:\n\n';
-msg+='🛍 *'+product+'*\n';
-if(flavor) msg+='🎨 Flavor: *'+flavor+'*\n';
-msg+='💰 Price: $'+price+'\n';
-msg+='\n📸 Product photo: '+imgUrl;
+const key=name+'|'+flavor;
+const existing=cart.find(i=>i.key===key);
+if(existing){
+existing.qty++;
+}else{
+cart.push({key:key,name:name,flavor:flavor,price:parseFloat(price),img:imgUrl,qty:1});
+}
+updateCartUI();
+showToast(name+(flavor?' ('+flavor+')':'')+' added to cart!','success');
+
+/* Button feedback */
+if(btnEl){
+const origHTML=btnEl.innerHTML;
+btnEl.classList.add('added');
+btnEl.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Added!';
+setTimeout(()=>{btnEl.classList.remove('added');btnEl.innerHTML=origHTML},1200);
+}
+};
+
+/* REMOVE FROM CART */
+window.removeFromCart=function(index){
+const item=cart[index];
+showToast(item.name+(item.flavor?' ('+item.flavor+')':'')+' removed','remove');
+cart.splice(index,1);
+updateCartUI();
+};
+
+/* UPDATE QTY */
+window.updateQty=function(index,delta){
+cart[index].qty+=delta;
+if(cart[index].qty<=0){
+removeFromCart(index);
+return;
+}
+updateCartUI();
+};
+
+/* CLEAR CART */
+window.clearCart=function(){
+if(cart.length===0)return;
+cart=[];
+updateCartUI();
+showToast('Cart cleared','remove');
+};
+
+/* TOGGLE CART */
+window.toggleCart=function(){
+const d=document.getElementById('cartDrawer');
+const o=document.getElementById('cartOverlay');
+const isOpen=d.classList.contains('open');
+d.classList.toggle('open');
+o.classList.toggle('open');
+document.body.style.overflow=isOpen?'':'hidden';
+};
+
+/* UPDATE CART UI */
+function updateCartUI(){
+const badge=document.getElementById('cartBadge');
+const countLabel=document.getElementById('cartCountLabel');
+const body=document.getElementById('cartItems');
+const empty=document.getElementById('cartEmpty');
+const footer=document.getElementById('cartFooter');
+const itemCountEl=document.getElementById('cartItemCount');
+const totalEl=document.getElementById('cartTotal');
+
+const totalItems=cart.reduce((s,i)=>s+i.qty,0);
+const totalPrice=cart.reduce((s,i)=>s+i.price*i.qty,0);
+
+/* Badge */
+badge.textContent=totalItems;
+badge.className='cart-badge '+(totalItems>0?'has-items':'empty');
+countLabel.textContent='('+totalItems+' item'+(totalItems!==1?'s':'')+')';
+
+/* Empty state */
+if(cart.length===0){
+empty.style.display='block';
+footer.style.display='none';
+body.innerHTML='';
+return;
+}
+empty.style.display='none';
+footer.style.display='block';
+
+/* Items */
+let html='';
+cart.forEach((item,i)=>{
+html+='<div class="cart-item">';
+html+='<img class="cart-item-img" src="'+item.img+'" alt="'+item.name+'">';
+html+='<div class="cart-item-info">';
+html+='<div class="cart-item-name">'+item.name+'</div>';
+if(item.flavor) html+='<div class="cart-item-flavor">'+item.flavor+'</div>';
+html+='<div class="cart-item-price">$'+item.price+' × '+item.qty+' = $'+(item.price*item.qty)+'</div>';
+html+='</div>';
+html+='<div class="cart-item-actions">';
+html+='<button class="cart-qty-btn" onclick="updateQty('+i+',-1)">−</button>';
+html+='<span class="cart-qty">'+item.qty+'</span>';
+html+='<button class="cart-qty-btn" onclick="updateQty('+i+',1)">+</button>';
+html+='<button class="cart-item-remove" onclick="removeFromCart('+i+')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+html+='</div>';
+html+='</div>';
+});
+body.innerHTML=html;
+
+/* Footer */
+itemCountEl.textContent=totalItems;
+totalEl.textContent='$'+totalPrice;
+}
+
+/* SEND CART VIA WHATSAPP */
+window.sendCartWA=function(){
+if(cart.length===0)return;
+let msg='Hello! I would like to order from *DEMOIZELLE for her*:\n\n';
+msg+='🛒 *ORDER DETAILS:*\n';
+msg+='━━━━━━━━━━━━━━━\n';
+let totalPrice=0;
+let totalItems=0;
+cart.forEach((item,i)=>{
+const lineTotal=item.price*item.qty;
+totalPrice+=lineTotal;
+totalItems+=item.qty;
+msg+=(i+1)+'. *'+item.name+'*\n';
+if(item.flavor) msg+='   🎨 Flavor: '+item.flavor+'\n';
+msg+='   💰 $'+item.price+' × '+item.qty+' = *$'+lineTotal+'*\n';
+msg+='\n';
+});
+msg+='━━━━━━━━━━━━━━━\n';
+msg+='📦 Total Items: *'+totalItems+'*\n';
+msg+='💵 Total Price: *$'+totalPrice+'*\n';
+msg+='\nPlease confirm my order. Thank you! 🙏';
 window.open('https://wa.me/96170976438?text='+encodeURIComponent(msg),'_blank');
 };
 
